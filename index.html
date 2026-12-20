@@ -14,8 +14,10 @@ small{color:#8290aa}
 .card{background:#131c2e;border:1px solid #293750;border-radius:15px;padding:17px;margin-top:16px}
 .status{color:#66e6a0}
 .agent{padding:12px;background:#1c2940;border-radius:10px;margin-top:9px}
-button{background:#2879e8;color:white;border:0;padding:12px;border-radius:9px}
+button{background:#2879e8;color:white;border:0;padding:12px;border-radius:9px;cursor:pointer}
+button:disabled{opacity:.5}
 input{width:100%;padding:13px;background:#0c1424;color:white;border:1px solid #34445f;border-radius:9px;margin:12px 0}
+#result{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -27,7 +29,7 @@ input{width:100%;padding:13px;background:#0c1424;color:white;border:1px solid #3
 <div class="card">
 <h2>MASTER CORE</h2>
 <p class="status">● INTERFACE ONLINE</p>
-<p>Control Center v0.1</p>
+<p>Control Center v0.2</p>
 </div>
 
 <div class="card">
@@ -41,18 +43,55 @@ input{width:100%;padding:13px;background:#0c1424;color:white;border:1px solid #3
 <div class="card">
 <h3>COMMAND CENTER</h3>
 <input id="command" placeholder="Nhập nhiệm vụ cho PINOS...">
-<button onclick="send()">Gửi nhiệm vụ</button>
+<button id="sendBtn" onclick="send()">Gửi nhiệm vụ</button>
 <p id="result"><small>Đang chờ lệnh...</small></p>
 </div>
 
 <script>
-function send(){
- const value=document.getElementById('command').value.trim();
- if(!value)return;
- document.getElementById('result').textContent=
- 'Đã ghi nhận nhiệm vụ: '+value+
- '. Bộ não AI chưa được kết nối.';
+const API_URL =
+"https://pinos-bridge.memaybeo2k11bruh.workers.dev";
+
+async function send(){
+ const input=document.getElementById("command");
+ const result=document.getElementById("result");
+ const button=document.getElementById("sendBtn");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ button.disabled=true;
+ result.textContent="🧠 PINOS đang suy nghĩ...";
+
+ try{
+   const response=await fetch(API_URL,{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({message})
+   });
+
+   const data=await response.json();
+
+   if(!response.ok){
+     throw new Error(data.error || "API Error "+response.status);
+   }
+
+   if(!data.reply){
+     throw new Error("AI chưa trả về nội dung.");
+   }
+
+   result.textContent="🧠 PINOS:\n\n"+data.reply;
+
+ }catch(error){
+   result.textContent="❌ Lỗi kết nối: "+error.message;
+ }finally{
+   button.disabled=false;
+ }
 }
+
+document.getElementById("command")
+.addEventListener("keydown",function(event){
+ if(event.key==="Enter")send();
+});
 </script>
 </body>
 </html>
