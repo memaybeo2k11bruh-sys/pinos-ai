@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINOS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#e8efff;font-family:Arial,sans-serif;padding:22px}
+header{padding:20px 0;border-bottom:1px solid #273047}
+h1{color:#62b5ff;margin:0}
+small{color:#8290aa}
+.card{background:#131c2e;border:1px solid #293750;border-radius:15px;padding:17px;margin-top:16px}
+.status{color:#66e6a0}
+.agent{padding:12px;background:#1c2940;border-radius:10px;margin-top:9px}
+button{background:#2879e8;color:white;border:0;padding:12px;border-radius:9px}
+input{width:100%;padding:13px;background:#0c1424;color:white;border:1px solid #34445f;border-radius:9px;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>◈ PINOS AI</h1>
+<small>Recursive Intelligence Laboratory</small>
+</header>
+
+<div class="card">
+<h2>MASTER CORE</h2>
+<p class="status">● INTERFACE ONLINE</p>
+<p>Control Center v0.1</p>
+</div>
+
+<div class="card">
+<h3>AI AGENTS</h3>
+<div class="agent">🧠 Master AI <small>Core</small></div>
+<div class="agent">💻 Coder AI <small>Worker</small></div>
+<div class="agent">🔬 Research AI <small>Worker</small></div>
+<div class="agent">🧪 Tester AI <small>Worker</small></div>
+</div>
+
+<div class="card">
+<h3>COMMAND CENTER</h3>
+<input id="command" placeholder="Nhập nhiệm vụ cho PINOS...">
+<button onclick="send()">Gửi nhiệm vụ</button>
+<p id="result"><small>Đang chờ lệnh...</small></p>
+</div>
+
+<script>
+function send(){
+ const value=document.getElementById('command').value.trim();
+ if(!value)return;
+ document.getElementById('result').textContent=
+ 'Đã ghi nhận nhiệm vụ: '+value+
+ '. Bộ não AI chưa được kết nối.';
+}
+</script>
+</body>
+</html>
